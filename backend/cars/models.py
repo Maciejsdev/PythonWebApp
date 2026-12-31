@@ -1,4 +1,5 @@
 from django.db import models
+from django.core.exceptions import ValidationError
 
 
 class FuelType(models.TextChoices):
@@ -29,3 +30,17 @@ class Car(models.Model):
 
     def __str__(self):
         return f"{self.brand} {self.model} ({self.year})"
+
+class CarImage(models.Model):
+    car = models.ForeignKey(Car, on_delete=models.CASCADE, related_name='images')
+    image = models.ImageField(upload_to='car_images/')
+
+    def __str__(self):
+        return f"Image for {self.car}"
+
+    def clean(self):
+        super().clean()
+        if self.image:
+            size = self.image.size
+            if size > 5 * 1024 * 1024:  # 5MB limit
+                raise ValidationError({'image': 'Image file too large ( > 5MB )'})
