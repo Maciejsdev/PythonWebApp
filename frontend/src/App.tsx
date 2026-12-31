@@ -1,9 +1,9 @@
-import { Button } from "@/components/ui/button";
+import { CarList } from "@/components/CarList";
 
 function App() {
   return (
-    <div className="flex min-h-svh items-center justify-center">
-      <Button>Test</Button>
+    <div>
+      <CarList />
     </div>
   );
 }
