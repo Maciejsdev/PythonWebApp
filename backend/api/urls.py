@@ -16,11 +16,14 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path
-from cars.views import CarListView
+from cars.views import CarDetailView, CarListView
+from bookings.views import BookingCreateView
 
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('api/cars/', CarListView.as_view(), name='car-list'),
+    path('api/cars/<int:pk>/', CarDetailView.as_view(), name='car-detail'),
+    path('api/bookings/', BookingCreateView.as_view(), name='booking-create'),
 ]
 
 from django.conf import settings
