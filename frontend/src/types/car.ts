@@ -5,9 +5,9 @@ export type Car = {
   year: number;
   price_per_day: string;
   currency: string;
-  fuel_type: string;
   is_available: boolean;
   images: CarImage[];
+  fuel_type_display: string;
 };
 
 export type CarImage = {
