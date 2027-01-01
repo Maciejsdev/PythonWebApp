@@ -1,19 +1,13 @@
 {
   "common": {
     "loading": "Loading...",
-    "yes": "Yes",
-    "no": "No",
     "noImage": "No image",
     "language": "Language"
   },
   "car": {
-    "year": "Year: {{year}}",
-    "fuelType": "Fuel type: {{fuel}}",
-    "availability": "Available: {{value}}",
     "available": "Available",
     "unavailable": "Unavailable",
     "perDay": "/ day",
-    "priceShort": "{{price}} {{currency}} / day",
     "backToList": "Back to the list",
     "notFound": "This car does not exist.",
     "loadError": "Could not load the car.",
@@ -30,7 +24,8 @@
     "imageAlt": "{{name}}, photo {{current}} of {{total}}",
     "previous": "Previous photo",
     "next": "Next photo",
-    "show": "Show photo {{number}}"
+    "show": "Show photo {{number}}",
+    "zoom": "Enlarge photo"
   },
   "booking": {
     "title": "Booking: {{name}}",

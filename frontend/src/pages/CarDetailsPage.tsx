@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, useParams } from "react-router-dom";
+import { Calendar, Fuel } from "lucide-react";
+import { AvailabilityBadge } from "@/components/AvailabilityBadge";
 import { BookingForm } from "@/components/BookingForm";
 import { CarGallery } from "@/components/CarGallery";
 import { Button } from "@/components/ui/button";
@@ -49,25 +51,30 @@ const CarDetailsPage = () => {
           <CarGallery images={car.images} alt={`${car.brand} ${car.model}`} />
 
           <div className="grid content-start gap-6">
-            <h1 className="text-3xl font-semibold">
-              {car.brand} {car.model}
-            </h1>
+            <div className="flex items-center justify-between gap-4">
+              <h1 className="text-3xl font-semibold">
+                {car.brand} {car.model}
+              </h1>
+              <AvailabilityBadge isAvailable={car.is_available} />
+            </div>
 
-            <div className="grid gap-2">
-              <p>{t("car.year", { year: car.year })}</p>
-              <p>{t("car.fuelType", { fuel: t(`fuel.${car.fuel_type}`) })}</p>
+            <div className="flex items-center gap-4 text-muted-foreground">
               <p>
-                {t("car.availability", {
-                  value: car.is_available ? t("common.yes") : t("common.no"),
-                })}
+                <Fuel className="mr-1 inline size-5" />
+                {t(`fuel.${car.fuel_type}`)}
               </p>
-              <p className="text-xl font-semibold">
-                {t("car.priceShort", {
-                  price: car.price_per_day,
-                  currency: car.currency,
-                })}
+              <p>
+                <Calendar className="mr-1 inline size-5" />
+                {car.year}
               </p>
             </div>
+
+            <p className="text-2xl font-semibold">
+              {car.price_per_day.replace(".00", "")} {car.currency}{" "}
+              <span className="text-base font-normal text-muted-foreground">
+                {t("car.perDay")}
+              </span>
+            </p>
 
             <Button
               size="lg"

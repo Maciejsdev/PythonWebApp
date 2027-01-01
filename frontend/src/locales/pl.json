@@ -1,19 +1,13 @@
 {
   "common": {
     "loading": "Ładowanie...",
-    "yes": "Tak",
-    "no": "Nie",
     "noImage": "Brak zdjęcia",
     "language": "Język"
   },
   "car": {
-    "year": "Rok: {{year}}",
-    "fuelType": "Rodzaj paliwa: {{fuel}}",
-    "availability": "Dostępność: {{value}}",
     "available": "Dostępny",
     "unavailable": "Niedostępny",
     "perDay": "/ dzień",
-    "priceShort": "{{price}} {{currency}} / dzień",
     "backToList": "Wróć do listy",
     "notFound": "Nie ma takiego auta.",
     "loadError": "Nie udało się pobrać auta.",
@@ -30,7 +24,8 @@
     "imageAlt": "{{name}}, zdjęcie {{current}} z {{total}}",
     "previous": "Poprzednie zdjęcie",
     "next": "Następne zdjęcie",
-    "show": "Pokaż zdjęcie {{number}}"
+    "show": "Pokaż zdjęcie {{number}}",
+    "zoom": "Powiększ zdjęcie"
   },
   "booking": {
     "title": "Rezerwacja: {{name}}",
