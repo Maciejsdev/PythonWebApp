@@ -7,6 +7,7 @@ export type Car = {
   currency: string;
   is_available: boolean;
   images: CarImage[];
+  fuel_type: string;
   fuel_type_display: string;
 };
 

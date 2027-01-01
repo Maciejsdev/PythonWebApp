@@ -1,5 +1,6 @@
 from django.db import models
 from django.core.exceptions import ValidationError
+from django.utils.translation import gettext_lazy as _
 # Create your models here.
 class Booking(models.Model):
     car = models.ForeignKey('cars.Car', on_delete=models.PROTECT)
@@ -16,9 +17,9 @@ class Booking(models.Model):
     def clean(self):
 
         if not self.car_id or not self.start_date or not self.end_date:
-            raise ValidationError("Car, start date, and end date must be set.")
+            raise ValidationError(_("Car, start date, and end date must be set."))
         if self.end_date < self.start_date:
-            raise ValidationError("End date cannot be before start date.")
+            raise ValidationError(_("End date cannot be before start date."))
 
 
         overlapping = Booking.objects.filter(
@@ -28,7 +29,7 @@ class Booking(models.Model):
         ).exclude(pk=self.pk)
 
         if overlapping.exists():
-            raise ValidationError("This car is already booked for these dates.")
+            raise ValidationError(_("This car is already booked for these dates."))
 
     def save(self, *args, **kwargs):
         self.clean()

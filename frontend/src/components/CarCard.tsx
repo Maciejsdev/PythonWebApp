@@ -1,8 +1,11 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { useTranslation } from "react-i18next";
 import { Link as RouteLink } from "react-router-dom";
 import type { Car } from "@/types/car";
 
 export function CarCard({ car }: { car: Car }) {
+  const { t } = useTranslation();
+
   return (
     <RouteLink to={`/cars/${car.id}`}>
       <Card>
@@ -13,10 +16,17 @@ export function CarCard({ car }: { car: Car }) {
         </CardHeader>
         <CardContent>
           <p>
-            Cena za dzień: {car.price_per_day} {car.currency}
+            {t("car.pricePerDay", {
+              price: car.price_per_day,
+              currency: car.currency,
+            })}
           </p>
-          <p>Rodzaj paliwa: {car.fuel_type_display}</p>
-          <p>Dostępność: {car.is_available ? "Tak" : "Nie"}</p>
+          <p>{t("car.fuelType", { fuel: t(`fuel.${car.fuel_type}`) })}</p>
+          <p>
+            {t("car.availability", {
+              value: car.is_available ? t("common.yes") : t("common.no"),
+            })}
+          </p>
           {car.images.length > 0 ? (
             <img
               className="mt-4 h-48 w-full rounded-lg object-cover"
@@ -27,7 +37,7 @@ export function CarCard({ car }: { car: Car }) {
             <img
               className="mt-4 h-48 w-full rounded-lg object-cover"
               src="/placeholder.png"
-              alt="no-image"
+              alt={t("common.noImage")}
             />
           )}
         </CardContent>

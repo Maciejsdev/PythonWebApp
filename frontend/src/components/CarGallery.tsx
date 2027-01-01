@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import type { CarImage } from "@/types/car";
@@ -10,6 +11,7 @@ export function CarGallery({
   images: CarImage[];
   alt: string;
 }) {
+  const { t } = useTranslation();
   const [current, setCurrent] = useState(0);
 
   if (images.length === 0) {
@@ -17,7 +19,7 @@ export function CarGallery({
       <img
         className="aspect-video w-full rounded-lg object-cover"
         src="/placeholder.png"
-        alt="Brak zdjęcia"
+        alt={t("common.noImage")}
       />
     );
   }
@@ -36,7 +38,11 @@ export function CarGallery({
         <img
           className="aspect-video w-full rounded-lg object-cover"
           src={images[current].image}
-          alt={`${alt}, zdjęcie ${current + 1} z ${images.length}`}
+          alt={t("gallery.imageAlt", {
+            name: alt,
+            current: current + 1,
+            total: images.length,
+          })}
         />
 
         {images.length > 1 && (
@@ -45,7 +51,7 @@ export function CarGallery({
               className="absolute top-1/2 left-2 -translate-y-1/2"
               variant="secondary"
               size="icon"
-              aria-label="Poprzednie zdjęcie"
+              aria-label={t("gallery.previous")}
               onClick={showPrevious}
             >
               <ChevronLeft />
@@ -54,7 +60,7 @@ export function CarGallery({
               className="absolute top-1/2 right-2 -translate-y-1/2"
               variant="secondary"
               size="icon"
-              aria-label="Następne zdjęcie"
+              aria-label={t("gallery.next")}
               onClick={showNext}
             >
               <ChevronRight />
@@ -69,7 +75,7 @@ export function CarGallery({
             <button
               key={image.id}
               type="button"
-              aria-label={`Pokaż zdjęcie ${index + 1}`}
+              aria-label={t("gallery.show", { number: index + 1 })}
               aria-current={index === current}
               onClick={() => setCurrent(index)}
               className={`cursor-pointer overflow-hidden rounded-md border-2 ${

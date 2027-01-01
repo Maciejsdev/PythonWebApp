@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { Link, useParams } from "react-router-dom";
 import { BookingForm } from "@/components/BookingForm";
 import { CarGallery } from "@/components/CarGallery";
@@ -12,6 +13,7 @@ import {
 import type { Car } from "@/types/car";
 
 const CarDetailsPage = () => {
+  const { t } = useTranslation();
   const { id } = useParams();
   const [car, setCar] = useState<Car | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -21,27 +23,27 @@ const CarDetailsPage = () => {
     fetch(`/api/cars/${id}/`)
       .then((response) => {
         if (response.status === 404) {
-          throw new Error("Nie ma takiego auta.");
+          setError("car.notFound");
+          return;
         }
         if (!response.ok) {
-          throw new Error("Nie udało się pobrać auta.");
+          throw new Error("Failed to fetch car");
         }
-        return response.json();
+        return response.json().then((data: Car) => setCar(data));
       })
-      .then((data: Car) => setCar(data))
-      .catch((err) => setError(err.message));
+      .catch(() => setError("car.loadError"));
   }, [id]);
 
   return (
     <div className="mx-auto grid max-w-6xl gap-4 p-4">
       <Link to="/" className="text-sm hover:underline">
-        ← Wróć do listy
+        ← {t("car.backToList")}
       </Link>
 
       {error ? (
-        <p>{error}</p>
+        <p>{t(error)}</p>
       ) : !car ? (
-        <p>Ładowanie...</p>
+        <p>{t("common.loading")}</p>
       ) : (
         <div className="grid gap-8 md:grid-cols-2">
           <CarGallery images={car.images} alt={`${car.brand} ${car.model}`} />
@@ -52,11 +54,18 @@ const CarDetailsPage = () => {
             </h1>
 
             <div className="grid gap-2">
-              <p>Rok: {car.year}</p>
-              <p>Rodzaj paliwa: {car.fuel_type_display}</p>
-              <p>Dostępność: {car.is_available ? "Tak" : "Nie"}</p>
+              <p>{t("car.year", { year: car.year })}</p>
+              <p>{t("car.fuelType", { fuel: t(`fuel.${car.fuel_type}`) })}</p>
+              <p>
+                {t("car.availability", {
+                  value: car.is_available ? t("common.yes") : t("common.no"),
+                })}
+              </p>
               <p className="text-xl font-semibold">
-                {car.price_per_day} {car.currency} / dzień
+                {t("car.priceShort", {
+                  price: car.price_per_day,
+                  currency: car.currency,
+                })}
               </p>
             </div>
 
@@ -65,7 +74,7 @@ const CarDetailsPage = () => {
               disabled={!car.is_available}
               onClick={() => setBookingOpen(true)}
             >
-              Zarezerwuj
+              {t("booking.submit")}
             </Button>
           </div>
 
@@ -73,7 +82,7 @@ const CarDetailsPage = () => {
             <DialogContent>
               <DialogHeader>
                 <DialogTitle>
-                  Rezerwacja: {car.brand} {car.model}
+                  {t("booking.title", { name: `${car.brand} ${car.model}` })}
                 </DialogTitle>
               </DialogHeader>
               <BookingForm car={car} />

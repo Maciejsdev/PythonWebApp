@@ -1,5 +1,6 @@
 from django.db import models
 from django.core.exceptions import ValidationError
+from django.utils.translation import gettext_lazy as _
 
 
 class FuelType(models.TextChoices):
@@ -43,4 +44,4 @@ class CarImage(models.Model):
         if self.image:
             size = self.image.size
             if size > 5 * 1024 * 1024:  # 5MB limit
-                raise ValidationError({'image': 'Image file too large ( > 5MB )'})
+                raise ValidationError({'image': _('Image file too large ( > 5MB )')})

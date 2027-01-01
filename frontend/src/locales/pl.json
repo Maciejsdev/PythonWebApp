@@ -1,0 +1,43 @@
+{
+  "common": {
+    "loading": "Ładowanie...",
+    "yes": "Tak",
+    "no": "Nie",
+    "noImage": "Brak zdjęcia",
+    "language": "Język"
+  },
+  "car": {
+    "year": "Rok: {{year}}",
+    "fuelType": "Rodzaj paliwa: {{fuel}}",
+    "availability": "Dostępność: {{value}}",
+    "pricePerDay": "Cena za dzień: {{price}} {{currency}}",
+    "priceShort": "{{price}} {{currency}} / dzień",
+    "backToList": "Wróć do listy",
+    "notFound": "Nie ma takiego auta.",
+    "loadError": "Nie udało się pobrać auta.",
+    "listLoadError": "Nie udało się pobrać listy aut."
+  },
+  "fuel": {
+    "petrol": "Benzyna",
+    "diesel": "Diesel",
+    "hybrid": "Hybryda",
+    "electric": "Elektryczny",
+    "lpg": "LPG"
+  },
+  "gallery": {
+    "imageAlt": "{{name}}, zdjęcie {{current}} z {{total}}",
+    "previous": "Poprzednie zdjęcie",
+    "next": "Następne zdjęcie",
+    "show": "Pokaż zdjęcie {{number}}"
+  },
+  "booking": {
+    "title": "Rezerwacja: {{name}}",
+    "name": "Imię i nazwisko:",
+    "email": "E-mail:",
+    "startDate": "Data rozpoczęcia:",
+    "endDate": "Data zakończenia:",
+    "submit": "Zarezerwuj",
+    "success": "Zarezerwowano! Cena: {{price}} {{currency}}",
+    "sendError": "Nie udało się wysłać rezerwacji."
+  }
+}
